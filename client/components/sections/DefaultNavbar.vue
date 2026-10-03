@@ -9,8 +9,23 @@ import NavbarProfileDropdown from "../ui/NavbarProfileDropdown.vue";
 import ThemeToggle from "../ui/ThemeToggle.vue";
 import DynamicSidebar from "./DynamicSidebar.vue";
 import { ChevronDown } from "lucide-vue-next";
+import Notification from "../ui/Notification.vue";
 
 const user = useAuthUser();
+
+// Notifications exist for staff and owners, and for a client once they have a
+// booking or a patient. A brand-new client has nothing to be notified about.
+const showNotifications = computed(() => {
+    const current = user.value;
+
+    if (!current) return false;
+
+    return (
+        !!current.isEmployee ||
+        !!current.isSystemOwner ||
+        (!!current.isClient && (!!current.hasBooking || !!current.hasPatient))
+    );
+});
 const route = useRoute();
 const hydrated = ref(false);
 const mobileMenuOpen = ref(false);
@@ -513,13 +528,16 @@ watch(() => route.path, closeMenu);
                         </ClientOnly>
                     </template>
 
-                    <NavbarProfileDropdown
-                        v-else
-                        :user="user"
-                        :scrolled="scrolled"
-                        :navTheme="navTheme"
-                        :theme-aware="isChromeSolid"
-                    />
+                    <template v-else>
+                        <Notification v-if="showNotifications" />
+
+                        <NavbarProfileDropdown
+                            :user="user"
+                            :scrolled="scrolled"
+                            :navTheme="navTheme"
+                            :theme-aware="isChromeSolid"
+                        />
+                    </template>
 
                     <button
                         v-if="variant === 1 || variant === 2 || variant === 3"
