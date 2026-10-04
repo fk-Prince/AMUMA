@@ -1,17 +1,8 @@
 <script setup lang="ts">
+import BrandLogo from "~/components/ui/BrandLogo.vue";
 import SigninForm from "~/components/forms/SigninForm.vue";
 import ThemeToggle from "~/components/ui/ThemeToggle.vue";
 import { Stethoscope, ShieldCheck, ClipboardList, Users } from "lucide-vue-next";
-
-const route = useRoute();
-
-// Someone signing in to subscribe is an agency, so the client-portal switch
-// would only confuse them.
-const subscribing = computed(() =>
-    isSubscribeFlowPath(
-        safeRedirect(route.query.redirect) ?? peekAuthRedirect(),
-    ),
-);
 
 const highlights = [
     { icon: ShieldCheck, label: "Secure & encrypted" },
@@ -99,11 +90,10 @@ const highlights = [
                 </div>
 
                 <NuxtLink
-                    v-if="!subscribing"
                     to="/auth/select"
                     class="mt-4 flex items-center gap-1.5 text-xs font-medium text-muted outline-none hover:text-secondary hover:underline dark:text-gray-400 dark:hover:text-white"
                 >
-                    ← Not staff? Switch to Client Portal
+                    ← Not the right portal? Switch here
                 </NuxtLink>
             </div>
         </div>
