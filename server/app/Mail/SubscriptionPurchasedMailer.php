@@ -27,6 +27,12 @@ class SubscriptionPurchasedMailer extends Mailable
     {
         $formattedAmount = '₱' . number_format($this->amount, 2);
 
+        $logoUrl = config('mail.logo_url');
+
+        $logo = $logoUrl
+            ? "<img src='{$logoUrl}' width='160' alt='AMUMA' style='display:block;width:160px;max-width:160px;height:auto;border:0;outline:none;text-decoration:none;font-size:22px;font-weight:800;color:#3182ED;'>"
+            : "<p style='margin:0;font-size:11px;color:#94a3b8;letter-spacing:6px;text-transform:uppercase;'>AMUMA</p>";
+
         $typeRow = '';
         if ($this->planType) {
             $typeLabel = strtolower($this->planType) === 'sme' ? 'SME' : ucfirst($this->planType);
@@ -53,7 +59,7 @@ class SubscriptionPurchasedMailer extends Mailable
 
                             <tr>
                                 <td align='center' style='padding-bottom:28px;'>
-                                    <p style='margin:0;font-size:11px;color:#94a3b8;letter-spacing:6px;text-transform:uppercase;'>AMUMA</p>
+                                    {$logo}
                                 </td>
                             </tr>
 
